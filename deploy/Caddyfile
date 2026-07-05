@@ -6,8 +6,8 @@
 }
 
 :80 {
-    # 백엔드로 라우팅할 경로 (REST + Actuator + MCP)
-    @backend path /api/* /actuator/* /mcp/* /oauth/*
+    # 백엔드로 라우팅할 경로 (REST + Actuator + MCP + OAuth2 로그인 콜백)
+    @backend path /api/* /actuator/* /mcp/* /oauth/* /oauth2/* /login /login/*
     handle @backend {
         reverse_proxy backend:8080
     }

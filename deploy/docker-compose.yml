@@ -29,8 +29,8 @@ services:
         condition: service_healthy
     environment:
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
-      MNEME_BASE_URL: ${MNEME_BASE_URL:-http://localhost:8080}
-      MNEME_FRONTEND_ORIGIN: ${MNEME_FRONTEND_ORIGIN:-http://localhost:5173}
+      MNEME_BASE_URL: ${MNEME_BASE_URL:-http://localhost}
+      MNEME_FRONTEND_ORIGIN: ${MNEME_FRONTEND_ORIGIN:-http://localhost}
       MNEME_DB_URL: jdbc:postgresql://postgres:5432/mneme
       MNEME_DB_USER: ${MNEME_DB_USER:-mneme}
       MNEME_DB_PASSWORD: ${MNEME_DB_PASSWORD}

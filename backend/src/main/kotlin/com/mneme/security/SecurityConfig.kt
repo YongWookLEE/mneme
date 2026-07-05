@@ -43,6 +43,7 @@ class SecurityConfig {
         http.authorizeHttpRequests { auth ->
             auth
                 .requestMatchers(
+                    "/",
                     "/actuator/health",
                     "/actuator/health/**",
                     "/actuator/prometheus",
