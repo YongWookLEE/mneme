@@ -46,7 +46,7 @@
 - 성공: `"status": "completed"` + `"summary"` 한 줄.
 - 3회 시도 후에도 실패: `"status": "error"` + 구체적 `"error_message"`.
 - 사용자 개입 필요(API 키, OAuth, 수동 설정): `"status": "blocked"` + `"blocked_reason"` 후 중단.
-- `created_at`, `started_at`, `completed_at`, `failed_at`, `blocked_at`은 실행기가 관리.
+- `created_at`, `started_at`, `completed_at`, `failed_at`, `blocked_at`은 메인 조정자가 관리.
 
 ## 문서 게이트
 
@@ -80,3 +80,29 @@
 - `npm --prefix frontend run e2e` - Playwright E2E
 - `./gradlew :backend:flywayMigrate` - 마이그레이션 수동 실행 (로컬 디버깅)
 - `docker compose exec postgres psql -U mneme -d mneme` - DB 접속
+
+<!-- BEGIN:basic-harness-approval-gate -->
+## Basic Harness 승인 게이트
+
+- 상태가 없거나 planning/complete이면 최초에는 `docs/`만 준비한다. 구현·테스트·의존성·빌드 설정과 Phase/Step은 만들지 않는다.
+- 완성된 문서·로드맵의 명시적 승인 후 상태를 `approved`로 기록한다. 최초 구현 의도나 단순 go 호출은 승인이 아니다.
+- 승인 후 `.harness/scripts/materialize_plan.py`를 실행하고 승인된 docs에서 Phase/Step을 생성한다.
+- 승인된 범위의 실행 요청은 추가 승인 없이 진행한다. 준비만 요청하면 이미 승인되어 있어도 구현하지 않는다.
+- 범위 밖 기능·아키텍처·DB·공개 API·인증·보안·외부 비용·배포·운영 데이터 결정이나 완료 기준 약화는 planning으로 돌아가 사용자 결정을 받는다. Step 분할·검증·승인 조건을 만족시키는 버그 수정은 승인을 상속한다.
+- `/harness`는 의도와 상태를 판단한다. `/harness-ready`, `/harness-go`, `/harness-review`는 각각 `.harness/workflows/ready.md`, `go.md`, `review.md`를 사용한다. Codex는 같은 이름의 로컬 스킬을 사용한다. 필요한 workflow만 읽는다.
+
+## 실행·검증·컨텍스트
+
+- 메인은 승인·상태를 조정하고 구현·테스트는 native 하위 에이전트의 별도 문맥에 위임한다. 관련 Step은 작업자 한 명이 이어서 처리하고 메인에는 짧은 결과·근거만 반환한다. 이미 배정받은 작업자는 추가 작업자를 만들지 않는다. 대화형 새 세션은 HANDOFF에서 위치를 확인하고 작업자는 Step 선택 참조부터 읽는다.
+- 동작 변경·결함은 재현 테스트부터, 문서·단순 설정은 해당 산출물에 맞는 검증을 한다. 마지막 변경 뒤 검증과 필수 독립 리뷰 근거가 있어야 완료다. 상태 문자열만으로 재개를 결정하지 않는다.
+- 메인만 기존 상태·시각을 갱신한다. Phase 생성·재개는 `.harness/scripts/validate_phase.py --project . --phase <dir>`, 완료는 `--complete`를 추가해 JSON 계약을 검사한다. 기존 `phases/index.json`의 `dir`와 Step 번호를 보존한다. Python 실행기는 배포하지 않는다.
+- 변경에 해당하는 허용된 제품 문서만 갱신한다. 문서 게이트를 이유로 범위 밖 AGENTS/CLAUDE placeholder를 수정하지 않는다. 모든 Step 검증과 독립 리뷰 뒤 상태를 확정·검사하고, 그 뒤에 HANDOFF와 완료 보고를 작성한다. 전체 로드맵 완료 시에만 state를 complete로 바꾼다.
+
+## Superpowers 관계
+
+Superpowers는 선택적 전문 도구다. 설치 여부만으로 전체 계획·실행·TDD·리뷰 체인을 호출하지 않는다. 복잡한 설계·어려운 디버깅 등 구체적인 필요나 사용자 요청이 있을 때 해당 스킬만 사용한다. 미설치 환경에서도 공통 workflow로 작업한다.
+
+### 실행 조정자 배타 원칙
+
+한 Phase의 조정자는 메인 하나다. 작업자는 구현·검증·근거 기록, 리뷰어는 독립 검토만 수행한다. 전체 로그는 작업자 문맥에 두고 메인에는 요약·근거 경로만 반환한다.
+<!-- END:basic-harness-approval-gate -->

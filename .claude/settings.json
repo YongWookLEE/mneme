@@ -20,6 +20,15 @@
             "command": "python3 scripts/hooks/codex-dangerous-cmd-guard.py"
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .harness/hooks/plan_gate.py"
+          }
+        ]
       }
     ]
   }

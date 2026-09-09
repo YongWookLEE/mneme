@@ -1,0 +1,6 @@
+interface:
+  display_name: "Harness Go"
+  short_description: "Basic Harness go workflow"
+  default_prompt: "Use $harness-go for this request."
+policy:
+  allow_implicit_invocation: false

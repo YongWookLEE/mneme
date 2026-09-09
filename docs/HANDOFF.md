@@ -6,7 +6,11 @@
 
 ## 마지막 업데이트
 
-- 시각: 2026-06-28 — **상세 사용 가이드 `/help` 페이지 + 전체 문서 최신화 완료**. 로컬 단독 사용 단계 유지.
+- 시각: 2026-09-09 — **Basic Harness 공통 workflow 전환**. 기존 제품 문서·Phase·승인 상태를 보존하고 Python 실행기와 해당 테스트를 제거했다. 메인이 상태를 관리하고 native 작업자·독립 리뷰어가 구현·검증을 담당한다.
+- **이번 Harness 검증**: Python 3.12로 공식 `validate_harness.py`, Python AST·JSON 파싱, Hook shell 구문, `git diff --check` 통과. 제품 소스 변경이 없어 제품 빌드·DB/API 검증은 실행하지 않았다.
+- **이전 Harness 기록(2026-08-27)**: canonical 재초기화 당시 실행기·위험 명령 가드·중단 Hook 회귀 테스트 207개 통과 및 legacy 테스트 2개 갱신 기록. 이번 전환의 테스트 결과와 구분한다.
+- **승인 상태**: `.harness/state.json`은 `approved`(2026-08-27). materializer는 기존 Phase 골격을 모두 보존했으며, 승인된 로드맵 범위 안의 작업은 추가 승인 없이 재개할 수 있다.
+- 이전 제품 업데이트(2026-06-28): **상세 사용 가이드 `/help` 페이지 + 전체 문서 최신화 완료**. 로컬 단독 사용 단계 유지.
 - **신규 진입점**: 대시보드 우상단 "도움말" 탭(`/help`) — Mneme란·핵심 개념·페이지별 동작·MCP 도구·내부 LLM 흐름·보안·FAQ 한곳에 정리. README와 docs는 ADR-021~025 추가, MVP 범위/모듈 경계/마이그레이션 표/UI 라우트 모두 현재 상태 반영.
 - **현재 운영 형태**: `docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d`로 localhost에서만 동작. 외부 클라이언트는 Codex CLI 한 종 검증 완료(phase 15 step 1).
 - **다음 작업 트리거**: 사용자가 사용 중 발견한 불편·버그를 보고 → 그 부분만 보정. 또는 외부 노출(호스팅) 결정 → phase 30 재개.
@@ -142,7 +146,7 @@ Mneme: 여러 AI 클라이언트(Claude/ChatGPT/Codex/Grok)가 공유하는 영�
    - `docs/DEVELOPMENT.md` (로컬 개발 환경 + env 변수)
    - `docs/SECURITY.md` (보안 정책)
    - 현재 구현 phase의 `phases/{phase}/index.json`과 `stepN.md`
-3. 현재 작업 위치: phase 00 docs-bootstrap 완료, 사용자 리뷰 게이트 → 01 project-skeleton 시작 전 (phase 디렉토리 아직 미생성)
+3. 현재 작업 위치: 기존 Phase JSON 기준 01~14·16~17·21~23·31~32의 Step은 completed. phase 15는 step 1 완료, step 2~4 사용자 검증 대기이며 phase 30은 호스팅 결정 대기(deferred).
 4. 작업 종료 시:
    - 해당 step에 `"status": "completed"`와 `"summary"` 기록
    - 본 파일의 "마지막 업데이트"와 "Phase 진행 상태" 갱신
@@ -167,7 +171,7 @@ Mneme: 여러 AI 클라이언트(Claude/ChatGPT/Codex/Grok)가 공유하는 영�
 - 시간: UTC 저장, 사용자 로컬 표시
 - CI: GitHub Actions, 배포는 manual approve
 
-자세한 결정 근거는 `docs/ADR.md` (ADR-001 ~ ADR-019).
+자세한 결정 근거는 `docs/ADR.md` (ADR-001 ~ ADR-025).
 
 ## Phase 진행 상태
 
@@ -189,19 +193,20 @@ Mneme: 여러 AI 클라이언트(Claude/ChatGPT/Codex/Grok)가 공유하는 영�
 | 12 onboarding-guide | completed (code) | 첫 로그인 4단계 OnboardingTour + /connect 클라이언트 가이드(Claude/Codex/ChatGPT). 스크린샷 자리만 미리. **M6 달성** |
 | 13 export-import | completed (code + live ✅) | ExportService zip 스트리밍(manifest.json + memories/*.md frontmatter) + ImportService 2단계(preview/apply Caffeine 30분 TTL) + 프론트 /data 페이지 충돌 해결 UI |
 | 14 observability | completed (code + live ✅) | micrometer-prometheus + /actuator/prometheus 노출 + /api/audit·/api/usage REST + 프론트 /audit·/usage 페이지 |
-| 14 observability | completed (code + live ✅) | Prometheus + /api/audit + /api/usage + 프론트 |
 | 15 client-validation | blocked (사용자) | Claude.ai/ChatGPT/Codex 실제 연결 검증 — 사용자 직접 |
 | 16 wiki-link-parser | completed (code + live ✅) | WikiLinkParser + WikiLinkIndexer + BacklinkRenameService + 시스템 프롬프트. 본문 [[link]] 자동 인덱스 + 제목 변경 시 backlink 본문 일괄 치환 |
 | 17 memory-map-ui | completed (code + live ✅) | GraphController /api/graph + BacklinksController /api/memories/{}/backlinks + react-force-graph-2d /map + BacklinkPanel. **M6.5 달성** |
-| 21~23 | deferred | Wiki 확장 (lint, folder index, review feedback) |
-| 30~38 | deferred | 운영·배포·확장 |
+| 21~23 | completed | Wiki 확장 (folder index, lint, review feedback). **M8 달성** |
+| 30 | deferred | 호스팅 제공자·도메인 결정 필요 |
+| 31~32 | completed | 셀프호스팅 가이드 + 백업·복원 |
+| 33~38 | deferred | 사용량 알림·암호화·첨부·공유·추가 OAuth·PWA |
 
 ## 외부 의존성 / 키 상태
 
 | 항목 | 상태 | 메모 |
 |------|------|------|
-| OpenAI API 키 | 미발급 | text-embedding-3-small + gpt-4o-mini |
-| Google OAuth 클라이언트 | 미생성 | GCP Console → OAuth consent → Web client + redirect URI |
+| OpenAI API 키 | 과거 라이브 검증 완료 | 현재 로컬 키 존재 여부는 환경별 확인 필요 |
+| Google OAuth 클라이언트 | 과거 라이브 검증 완료 | 현재 로컬 클라이언트 설정 존재 여부는 환경별 확인 필요 |
 | 도메인 | 미정 | `mneme.app`/`mneme.dev` 등 후보 |
 | 호스팅 | 미정 | 로컬 docker compose 우선 |
 | 백업 객체 스토리지 | 미정 | Backblaze B2 또는 S3 호환 |
@@ -209,17 +214,6 @@ Mneme: 여러 AI 클라이언트(Claude/ChatGPT/Codex/Grok)가 공유하는 영�
 
 ## 다음 세션이 즉시 이어갈 작업
 
-### 우선순위 1 (사용자): phase 03 라이브 검증
-
-GCP Console에서 OAuth Client 발급 → `.env`에 입력 → `docker compose up` 재기동 → `/oauth2/authorization/google` 호출.
-
-### 우선순위 2 (코드): phase 04 api-keys
-
-1. `phases/04-api-keys/index.json`과 stepN.md 작성
-2. `mn_<32B base62>` 평문 키 발급기 + sha256 해시 + 앞 8자 prefix
-3. `/api/keys` REST 컨트롤러: 발급/목록/폐기/이름 수정. 발급 응답에만 평문 1회 노출
-4. API 키 인증 필터: `Authorization: Bearer mn_...` 헤더 → prefix 조회 → keyHash 일치 → SecurityContext 주입
-5. 감사 이벤트 발행(key.created, key.revoked)
-6. WebMvc 테스트 + AuthN/AuthZ 케이스
-
-phase 04는 사용자 개입 없이 진행 가능. 본격 라이브 통합은 phase 15(client-validation)에서.
+1. 사용자 선택에 따라 phase 15 step 2~4(Claude Desktop·ChatGPT·스크린샷) 또는 phase 30(호스팅 결정)을 재개한다.
+2. 승인된 로드맵 범위 안의 진행 상태·Step 분할·테스트·버그 수정은 추가 승인 없이 수행한다.
+3. 새 제품 목표·아키텍처·DB/API·인증·보안·배포 범위 변경은 먼저 상태를 `planning`으로 되돌리고 docs와 전체 로드맵을 갱신해 재승인받는다.

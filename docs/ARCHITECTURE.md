@@ -67,7 +67,8 @@ Mneme는 백엔드 단일 프로세스(Spring Boot)와 SPA 프론트엔드(React
 │   └── README.md                       # 셀프호스팅 가이드 (스크린샷 포함)
 ├── docs/                               # PRD, ARCHITECTURE, ADR, ROADMAP, HANDOFF, UI_GUIDE, DEVELOPMENT, SECURITY, CONTRIBUTING
 ├── phases/                             # 단계별 실행 지시 (Basic Harness)
-├── scripts/                            # Basic Harness 실행기 (수정 금지)
+├── scripts/                            # Basic Harness 안전·중단 Hook
+├── .harness/                           # 공통 workflow·승인 게이트·Phase 검증
 ├── .github/workflows/                  # CI (lint + test + build)
 ├── README.md                           # 프로젝트 소개 + 빠른 시작
 ├── LICENSE                             # MIT

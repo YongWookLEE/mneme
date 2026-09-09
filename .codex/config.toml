@@ -1,0 +1,3 @@
+# Codex가 같은 디렉터리의 hooks.json을 활성 project config layer에서 발견하게 한다.
+[features]
+hooks = true

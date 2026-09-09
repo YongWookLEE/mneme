@@ -2,11 +2,31 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "exec_command",
+        "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 scripts/hooks/codex-dangerous-cmd-guard.py"
+            "command": "python3 \"$(git rev-parse --show-toplevel)/scripts/hooks/codex-dangerous-cmd-guard.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|apply_patch|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.harness/hooks/plan_gate.py\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(git rev-parse --show-toplevel)/scripts/hooks/codex-stop-check.sh\""
           }
         ]
       }

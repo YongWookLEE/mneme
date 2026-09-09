@@ -20,11 +20,11 @@
 | Phase | 상태 | 목적 | 메타 |
 |-------|------|------|------|
 | 00 docs-bootstrap | completed | PRD/ARCHITECTURE/ADR/ROADMAP/UI_GUIDE/DEVELOPMENT/SECURITY/CONTRIBUTING 채우기 + 라이선스·CHANGELOG | `phases/00-docs-bootstrap/` |
-| 01 project-skeleton | pending | backend/frontend/deploy 골격 + Docker Compose 부팅 + CI 초기 | `phases/01-project-skeleton/` |
-| 02 persistence-base | pending | Flyway 초기 마이그레이션(V1__init.sql) + JPA 엔티티 + pgvector 확장 활성화 + HikariCP 설정 + Testcontainers 셋업 | `phases/02-persistence-base/` |
-| 03 auth-google-oauth | pending | Google OAuth + 세션 + CSRF + 보안 헤더 + i18n 초기화 | `phases/03-auth-google-oauth/` |
-| 04 api-keys | pending | `mn_` 키 발급/해시/검증/폐기/회전 + 감사 로그 + 대시보드 키 UI | `phases/04-api-keys/` |
-| 05 memory-domain | pending | memories/folders/tags REST CRUD + UUID v7/base32 ID + 사용자 격리 회귀 테스트 클래스 신설 | `phases/05-memory-domain/` |
+| 01 project-skeleton | completed | backend/frontend/deploy 골격 + Docker Compose 부팅 + CI 초기 | `phases/01-project-skeleton/` |
+| 02 persistence-base | completed | Flyway 초기 마이그레이션(V1__init.sql) + JPA 엔티티 + pgvector 확장 활성화 + HikariCP 설정 + Testcontainers 셋업 | `phases/02-persistence-base/` |
+| 03 auth-google-oauth | completed | Google OAuth + 세션 + CSRF + 보안 헤더 + i18n 초기화 | `phases/03-auth-google-oauth/` |
+| 04 api-keys | completed | `mn_` 키 발급/해시/검증/폐기/회전 + 감사 로그 + 대시보드 키 UI | `phases/04-api-keys/` |
+| 05 memory-domain | completed | memories/folders/tags REST CRUD + UUID v7/base32 ID + 사용자 격리 회귀 테스트 클래스 신설 | `phases/05-memory-domain/` |
 | 06 llm-adapter | completed | OpenAI REST 어댑터(임베딩 1536d + gpt-4o-mini 요약/분류/태그) + PromptGuard 펜스 + Caffeine 캐시 + usage_daily 집계 + MemoryWriteFacade. ADR-020(Spring AI는 MCP 전용) | `phases/06-llm-adapter/` |
 | 07 hybrid-search | completed | pgvector + tsvector + pg_trgm 결합 검색 + α/β/γ 가중치 + 필터(폴더/태그/날짜)·정렬. /api/search REST | `phases/07-hybrid-search/` |
 | 08 security-controls | completed | rate limit(Caffeine 분/일/쓰기) + 일일 LLM/embed 토큰 한도 가드 + PII 로그 마스킹 + IsolationRegressionTest 확장. M4 도달 | `phases/08-security-controls/` |
@@ -36,7 +36,7 @@
 | 14 observability | completed | `micrometer-registry-prometheus` + `/actuator/prometheus` 익명 허용 + `/api/audit`(본인 이벤트) + `/api/usage`(일별 토큰·요청) + 프론트 `/audit`·`/usage` | `phases/14-observability/` |
 | 15 client-validation | blocked | Claude.ai / ChatGPT Developer mode / Codex CLI 실연결 — 사용자 직접 검증 필요 | `phases/15-client-validation/` |
 | 16 wiki-link-parser | completed | 본문 `[[wiki-link]]` 파서(코드 블록 마스킹) + `WikiLinkIndexer` + `BacklinkRenameService`(별도 빈으로 self-invocation 우회) + 시스템 프롬프트 가이드 + 라이브 backlink 본문 치환 검증 | `phases/16-wiki-link-parser/` |
-| 17 memory-map-ui | pending | `/map` 페이지: 그래프 라이브러리 결정(ADR), force-directed 레이아웃, 노드 호버 카드, 깨진 링크 표시, 필터, `Cmd/Ctrl+G` 단축키, 편집기 `[[` 자동완성, backlink 패널 | `phases/17-memory-map-ui/` |
+| 17 memory-map-ui | completed | `/api/graph`·backlink API + force-directed `/map` 페이지 + 깨진 링크 표시 + 상세 backlink 패널 | `phases/17-memory-map-ui/` |
 
 ## 범위 2: Wiki 확장
 
