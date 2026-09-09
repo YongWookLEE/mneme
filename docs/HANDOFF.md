@@ -6,6 +6,8 @@
 
 ## 마지막 업데이트
 
+- **Harness 재개 조건**: 기존 `phases/index.json`의 목록이 비어 있어 새 Phase 검증기는 기존 `15-client-validation`을 등록되지 않은 Phase로 거부한다. 실제 Phase 폴더·상태는 보존했으며, 기존 기록에 따른 최상위 목록 복구 여부는 사용자 확인이 필요하다.
+
 - 시각: 2026-09-09 — **Basic Harness 공통 workflow 전환**. 기존 제품 문서·Phase·승인 상태를 보존하고 Python 실행기와 해당 테스트를 제거했다. 메인이 상태를 관리하고 native 작업자·독립 리뷰어가 구현·검증을 담당한다.
 - **이번 Harness 검증**: Python 3.12로 공식 `validate_harness.py`, Python AST·JSON 파싱, Hook shell 구문, `git diff --check` 통과. 제품 소스 변경이 없어 제품 빌드·DB/API 검증은 실행하지 않았다.
 - **이전 Harness 기록(2026-08-27)**: canonical 재초기화 당시 실행기·위험 명령 가드·중단 Hook 회귀 테스트 207개 통과 및 legacy 테스트 2개 갱신 기록. 이번 전환의 테스트 결과와 구분한다.
