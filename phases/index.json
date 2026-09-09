@@ -1,3 +1,98 @@
 {
-  "phases": []
+  "phases": [
+    {
+      "dir": "01-project-skeleton",
+      "status": "completed"
+    },
+    {
+      "dir": "02-persistence-base",
+      "status": "completed"
+    },
+    {
+      "dir": "03-auth-google-oauth",
+      "status": "completed"
+    },
+    {
+      "dir": "04-api-keys",
+      "status": "completed"
+    },
+    {
+      "dir": "05-memory-domain",
+      "status": "completed"
+    },
+    {
+      "dir": "06-llm-adapter",
+      "status": "completed"
+    },
+    {
+      "dir": "07-hybrid-search",
+      "status": "completed"
+    },
+    {
+      "dir": "08-security-controls",
+      "status": "completed"
+    },
+    {
+      "dir": "09-mcp-server",
+      "status": "completed"
+    },
+    {
+      "dir": "10-mcp-oauth-dcr",
+      "status": "completed"
+    },
+    {
+      "dir": "11-dashboard-ui",
+      "status": "completed"
+    },
+    {
+      "dir": "12-onboarding-guide",
+      "status": "completed"
+    },
+    {
+      "dir": "13-export-import",
+      "status": "completed"
+    },
+    {
+      "dir": "14-observability",
+      "status": "completed"
+    },
+    {
+      "dir": "15-client-validation",
+      "status": "blocked",
+      "blocked_reason": "기존 Codex CLI step 1 완료. Claude Desktop·ChatGPT·스크린샷 step 2~4 사용자 검증 대기."
+    },
+    {
+      "dir": "16-wiki-link-parser",
+      "status": "completed"
+    },
+    {
+      "dir": "17-memory-map-ui",
+      "status": "completed"
+    },
+    {
+      "dir": "21-folder-index",
+      "status": "completed"
+    },
+    {
+      "dir": "22-lint-tools",
+      "status": "completed"
+    },
+    {
+      "dir": "23-review-feedback",
+      "status": "completed"
+    },
+    {
+      "dir": "30-hosting-decision",
+      "status": "blocked",
+      "blocked_reason": "기존 Step·ROADMAP의 deferred 사유 보존: 사용자가 당분간 로컬로만 사용. 외부 노출 필요 시점에 호스팅 제공자(Hetzner/Fly.io/자체 VPS) + 도메인 + B2 백업 계정 결정 후 재개."
+    },
+    {
+      "dir": "31-selfhost-guide",
+      "status": "completed"
+    },
+    {
+      "dir": "32-backup-restore",
+      "status": "completed"
+    }
+  ]
 }
